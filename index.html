@@ -22,7 +22,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;600&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/ranger-hero-1600.webp" imagesrcset="/img/ranger-hero-800.webp 800w, /img/ranger-hero-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
@@ -87,6 +86,31 @@
   ]
 }
 </script>
+<style>
+  /* home masthead: the interactive Ranger model is the main picture */
+  .masthead.has-model{min-height:min(84vh,780px); align-items:flex-end}
+  .masthead.has-model .masthead-photo iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#0c1218}
+  .masthead.has-model::after{pointer-events:none;
+    background:linear-gradient(to top, rgba(12,18,24,.92) 0%, rgba(12,18,24,.55) 22%, rgba(12,18,24,0) 46%)}
+  .masthead.has-model .wrap{pointer-events:none; padding-block:0 28px}
+  .masthead.has-model .plate{pointer-events:auto; max-width:560px; background:rgba(12,18,24,.72); padding:20px 22px 22px}
+  .masthead.has-model .plate h1{font-size:clamp(30px,4.6vw,52px); margin-bottom:12px}
+  .masthead.has-model .plate p{font-size:clamp(14.5px,1.4vw,16.5px); margin-bottom:16px}
+  @media(min-width:1000px){
+    .masthead.has-model{align-items:center; background:#0c1218}
+    .masthead.has-model .masthead-photo{left:calc(max(0px, 50% - 570px) + 480px)}
+    .masthead.has-model::after{display:none}
+    .masthead.has-model .wrap{padding-block:40px}
+    .masthead.has-model .plate{max-width:420px; background:transparent; border-color:rgba(241,237,227,.4)}
+  }
+  @media(max-width:999px){
+    .masthead.has-model{display:block; min-height:0}
+    .masthead.has-model .masthead-photo{position:relative; inset:auto; height:min(62vh,520px); min-height:340px}
+    .masthead.has-model::after{display:none}
+    .masthead.has-model .wrap{padding-block:18px 26px; background:#0c1218}
+    .masthead.has-model .plate{max-width:none; background:transparent}
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -122,11 +146,10 @@
 </nav>
 
 <main id="main">
-<header id="top" class="masthead">
+<header id="top" class="masthead has-model">
   <div class="masthead-photo">
-    <img src="/img/ranger-hero-1600.webp" srcset="/img/ranger-hero-800.webp 800w, /img/ranger-hero-1600.webp 1600w" sizes="100vw"
-         width="1350" height="1800" fetchpriority="high"
-         alt="1986 Ford Ranger mid EV conversion, gas engine pulled out on a hoist beside the truck">
+    <iframe src="/ford-ranger-ev-conversion/3d/?embed=1&amp;bg=0c1218" title="Interactive 3D x-ray model of our 1986 Ford Ranger EV conversion"
+            loading="eager" allow="fullscreen"></iframe>
   </div>
   <div class="wrap">
     <div class="plate">
