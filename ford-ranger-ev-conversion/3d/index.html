@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ranger 3D</title>
+<!-- Everything is local (vendor/): this page must work with no network. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c0e; }
+  body {
+    font: 13px/1.3 -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    color: #d6d9dd;
+    -webkit-user-select: none; user-select: none;
+  }
+  #stage {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 75% 85% at 50% 58%, #2b2e33 0%, #17191c 55%, #0b0c0e 100%);
+    touch-action: none;
+  }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+
+  #hud {
+    position: fixed; left: 14px; bottom: 10px;
+    display: flex; gap: 14px; align-items: baseline;
+    color: #8b9097; letter-spacing: 0.04em; pointer-events: none;
+  }
+  #hud [data-hud=gear] span { margin-right: 5px; opacity: 0.4; }
+  #hud [data-hud=gear] span.on { opacity: 1; color: #fff; font-weight: 600; }
+
+  #panel {
+    position: fixed; top: 8px; right: 8px; max-height: calc(100% - 16px); overflow: auto;
+    padding: 8px 10px; border-radius: 10px;
+    background: rgba(18, 19, 22, 0.86); border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  #panel[hidden], #hud[hidden], #embed-controls[hidden], #demo-tag[hidden], .labels[hidden],
+  #embed-controls button[hidden] { display: none; }
+  #embed-controls { position: fixed; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+  #embed-controls button {
+    font: inherit; font-size: 12px; letter-spacing: 0.04em; color: #d6d9dd;
+    background: rgba(24, 26, 30, 0.82); border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  }
+  #embed-controls button.on { background: #e9eaec; color: #111; border-color: #e9eaec; }
+  #demo-tag {
+    position: fixed; left: 10px; top: 8px; pointer-events: none;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #c9ccd1;
+    background: rgba(24, 26, 30, 0.7); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px; padding: 2px 6px;
+  }
+
+  /* x-ray part labels: see js/labels.js */
+  .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .labels line { stroke: rgba(235, 238, 242, 0.75); stroke-width: 1; }
+  .labels circle { fill: #f2f4f6; stroke: rgba(0, 0, 0, 0.6); stroke-width: 1; }
+  .label {
+    position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity;
+    font-size: 12.5px; line-height: 1.25; color: #f4f5f7;
+    background: rgba(14, 16, 19, 0.86); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px; padding: 3px 7px;
+  }
+  .label .name { font-weight: 600; }
+  .label .value { margin-left: 6px; color: #9fe3bd; font-variant-numeric: tabular-nums; }
+  .label .value:empty { display: none; }
+  .label .sub { display: block; font-size: 10.5px; color: #b3b8bf; }
+  .label .sub:empty { display: none; }
+  .labels.narrow .label { font-size: 11px; padding: 2px 5px; }
+  .labels.narrow .label .sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">
+  <span data-hud="gear"></span>
+  <span data-hud="soc"></span>
+  <span data-hud="speed"></span>
+</div>
+<div id="panel" hidden></div>
+<div id="demo-tag" hidden>Demo data</div>
+<div id="embed-controls" hidden>
+  <button id="labels-toggle" type="button">Labels</button>
+  <button id="xray-toggle" type="button">X-ray</button>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
